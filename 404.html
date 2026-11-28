@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Page not found</title>
+<script>
+const projects = {
+  "kinship-bloom": "app-kinship-bloom",
+  "family-tree": "app-family-tree",
+  "culture-atlas-3d": "research-culture-atlas-3d",
+  "ai-human-benchmark-tracker": "research-ai-human-benchmark-tracker",
+  "stranger-shores": "game-stranger-shores",
+  "blind-spot-game": "game-blind-spot"
+};
+const [, previous, ...path] = location.pathname.split('/');
+if (Object.hasOwn(projects, previous)) {
+  location.replace('/' + projects[previous] + '/' + path.join('/') + location.search + location.hash);
+}
+</script>
+<p>Page not found. <a href="https://github.com/CreateWithHao?tab=repositories">Browse the project repositories</a>.</p>
+</html>
